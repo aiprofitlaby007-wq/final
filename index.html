@@ -11,6 +11,40 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Hero image benefit callouts */
+    .hero-art {
+      display: grid;
+      grid-template-columns: minmax(78px, .72fr) minmax(0, 2.2fr) minmax(78px, .72fr);
+      align-items: center;
+      column-gap: clamp(8px, 1.5vw, 22px);
+      position: relative;
+    }
+    .hero-art .hero-image-frame { grid-column: 2; grid-row: 1; min-width: 0; width: 100%; }
+    .hero-benefits {
+      grid-row: 1; z-index: 4; display: flex; flex-direction: column;
+      justify-content: center; gap: clamp(22px, 4vw, 46px);
+    }
+    .hero-benefits--left { grid-column: 1; text-align: right; align-items: flex-end; }
+    .hero-benefits--right { grid-column: 3; text-align: left; align-items: flex-start; }
+    .hero-benefit {
+      display: flex; align-items: flex-start; gap: 7px; max-width: 145px;
+      color: #163121; font-family: 'DM Sans', sans-serif; font-size: clamp(9px, .85vw, 12px);
+      font-weight: 700; line-height: 1.45; letter-spacing: .045em; text-transform: uppercase;
+    }
+    .hero-benefits--left .hero-benefit { flex-direction: row-reverse; }
+    .hero-benefit-mark { color: #a98243; font-size: 15px; line-height: 1; flex: 0 0 auto; }
+    @media (max-width: 700px) {
+      .hero-art { grid-template-columns: 1fr 1fr; row-gap: 18px; column-gap: 12px; }
+      .hero-art .hero-image-frame { grid-column: 1 / -1; grid-row: 1; }
+      .hero-benefits { grid-row: 2; flex-direction: row; align-items: flex-start; justify-content: center; gap: 12px; }
+      .hero-benefits--left { grid-column: 1; text-align: left; align-items: flex-start; }
+      .hero-benefits--right { grid-column: 2; text-align: left; align-items: flex-start; }
+      .hero-benefits--left .hero-benefit { flex-direction: row; }
+      .hero-benefit { max-width: 135px; font-size: 9px; }
+    }
+  </style>
   <script src="script.js" defer></script>
   <noscript><style>.site-shell{opacity:1}.intro-screen{display:none}[data-reveal]{opacity:1;transform:none}</style></noscript>
 </head>
@@ -61,13 +95,22 @@ Vaisula is born from this simple belief — to bring farmers and consumers close
           <div class="hero-footnote"><span class="footnote-star">✳</span> ENGINEERED FOR SOIL. ROOTED IN KOLHAPUR.</div>
         </div>
         <div class="hero-art">
-          <div class="hero-image-frame">
-            <img src="https://www.qualixagro.com/Products/Jaggery%201.webp" alt="Golden jaggery pieces and jaggery powder arranged in wooden bowls" fetchpriority="high" referrerpolicy="no-referrer">
+          <div class="hero-benefits hero-benefits--left" aria-label="Product highlights">
+            <div class="hero-benefit"><span class="hero-benefit-mark">✳</span><span>Rich in minerals</span></div>
+            <div class="hero-benefit"><span class="hero-benefit-mark">✳</span><span>Supports digestion</span></div>
+            <div class="hero-benefit"><span class="hero-benefit-mark">✳</span><span>Boosts immunity</span></div>
+            <div class="hero-benefit"><span class="hero-benefit-mark">✳</span><span>Natural energy</span></div>
+          </div>
+          <div class="hero-image-frame" style="width: 500px;">
+            <img src="./assets/hero.png" width="600" alt="Golden jaggery pieces and jaggery powder arranged in wooden bowls" fetchpriority="high" referrerpolicy="no-referrer">
             <div class="image-grain"></div>
+          </div>
+          <div class="hero-benefits hero-benefits--right" aria-label="Product highlights">
+            
           </div>
           <div class="hero-stamp" aria-label="Rooted in Kolhapur"><span class="stamp-top">ROOTED IN</span><span class="stamp-middle">✳</span><span class="stamp-bottom">KOLHAPUR</span></div>
           <div class="hero-caption"><span>01 / 03</span><i></i><span>THE GUR COLLECTION</span></div>
-          <div class="hero-side-label">FROM THE HANDS THAT GROW</div>
+          
         </div>
         <a class="scroll-cue" href="#intro-story" aria-label="Scroll to discover"><span>SCROLL TO DISCOVER</span><i></i></a>
       </section>
@@ -241,14 +284,14 @@ Vaisula is born from this simple belief — to bring farmers and consumers close
 <!-- RED RAGI FLOUR -->
 <article class="use-slide">
   <div class="use-slide-image">
-    <img src="./assets/red.jpeg" alt="mirch powder" loading="lazy">
+    <img src="./assets/red.png" alt="mirch powder" loading="lazy">
   </div>
   <div class="use-slide-info">
     <span style="color: white;">mirch powder</span>
     <span>✳</span>
   </div>
-  <h3 style="color: white;">Mirch powder </h3>
-  <p style="color: white;">Nutritious traditional red finger millet flour for healthy recipes.</p>
+  <h3 style="color: white;">Mirch powder</h3>
+  <p style="color: white;">Spicy, aromatic and flavourful red chilli powder to add the perfect heat and taste to your everyday dishes. </p>
 </article>
 
 
@@ -261,7 +304,7 @@ Vaisula is born from this simple belief — to bring farmers and consumers close
     <span>✳</span>
   </div>
   <h3 style="color: white;">Nachani</h3>
-  <p style="color: white;">Nachani</p>
+  <p style="color: white;">Nutritious traditional red finger millet flour for healthy recipes.</p>
 </article>
 
         </div>
